@@ -1,0 +1,82 @@
+// Prisma schema file
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+// Family Model
+model Family {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  species     Species[]
+
+  @@map("family") // Maps to "insect_description"
+}
+
+// Species Model
+model Species {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  family_id   Int
+  family      Family    @relation(fields: [family_id], references: [id])
+  insects     Insect[]
+
+  @@map("species") // Maps to "insect_description"
+}
+
+// Location Model
+model Location {
+  id          Int       @id @default(autoincrement())
+  latitude    Float
+  longitude   Float
+  description String?
+  insects     Insect[]
+
+  @@map("location") // Maps to "insect_description"
+}
+
+// Collector Model
+model Collector {
+  id          Int       @id @default(autoincrement())
+  name        String
+  contact_info String?
+  collections Collection[]
+
+  @@map("collector") // Maps to "insect_description"
+}
+
+// Collection Model
+model Collection {
+  id           Int        @id @default(autoincrement())
+  name         String
+  description  String?
+  collector_id Int
+  collector    Collector   @relation(fields: [collector_id], references: [id])
+  insects      Insect[]
+
+  @@map("collection") // Maps to "insect_description"
+}
+
+model Insect {
+  id            Int                @id @default(autoincrement())
+  species_id    Int
+  collection_id Int
+  location_id   Int
+  collected_at  DateTime
+  nickname      String?            // New field for optional insect nickname
+  species       Species            @relation(fields: [species_id], references: [id])
+  collection    Collection         @relation(fields: [collection_id], references: [id])
+  location      Location           @relation(fields: [location_id], references: [id])
+  color         String?
+
+  @@map("insect") // Maps the table name to lowercase "insect"
+}
+

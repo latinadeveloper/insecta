@@ -1,8 +1,8 @@
-<p>
+<p align="center">
   <a href="" target="blank"><img src="images/bugswiri.png" width="120" alt="Nest Logo" /></a>
 </p>
 
-<p>App to collect data about the bugs we find. </p>
+<p align="center">App to collect data about the bugs we find. </p>
 
 ## Description
 A way to keep track of the bugs/insects we find.
